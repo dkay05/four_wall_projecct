@@ -12,10 +12,14 @@ const mincho = BIZ_UDPMincho({ weight: "400", subsets: ["latin"], variable: "--f
 const liter = Liter({ weight: "400", subsets: ["latin"], variable: "--font-liter", adjustFontFallback: false });
 const mada = Mada({ weight: "400", subsets: ["latin"], variable: "--font-mada" });
 
+// Vercel supplies the live address, including a custom domain once it is connected.
+const liveHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl = liveHost ? `https://${liveHost}` : site.url;
+
 const ogFile = getMedia("OG-IMAGE").src;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(siteUrl),
   title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
   openGraph: {

@@ -16,7 +16,7 @@ Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, Lenis.
 | Colours, fonts, type sizes | `app/globals.css` |
 
 **Images:** put the file in `public/media/` and set that slot's `src`, e.g. `src: "/media/project-01.jpg"`.
-Open `/slots` to see every slot with its size (not linked or indexed).
+Open `/slots` to see every slot with its size (not linked or indexed; returns 404 on the live Vercel site).
 
 The current pictures are AI-generated stand-ins. Replace `PROJECT-*` and `STORE-*` with real photos before launch.
 

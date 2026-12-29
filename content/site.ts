@@ -3,7 +3,7 @@ import type { MediaId } from "./media";
 /** All site copy. Lines marked "added" were not in the brief and need approval. */
 export const site = {
   name: "Fifth Wall Studio",
-  /** Used for link previews. TODO: confirm the live domain. */
+  /** Used for link previews when not on Vercel, which supplies its own address. */
   url: "https://fifthwallstudio.com",
   title: "Fifth Wall Studio | Interior design studio",
   description:
@@ -128,10 +128,16 @@ export const site = {
     address: ["12, Design District", "Mumbai, Maharashtra 400001"],
   },
 
+  notFound: {
+    title: "Page not found.", // added
+    text: "This page may have moved, or the link may be wrong.", // added
+    link: { label: "Back to home", href: "/" }, // added
+  },
+
   footer: {
     line: "Design in progress. Please knock.",
-    /** TODO: replace with the real Instagram URL. */
-    instagram: "#",
+    /** TODO: add the full Instagram URL. The link stays hidden while this is empty. */
+    instagram: "",
     copyright: "© 2026 Fifth Wall Studio",
   },
 };

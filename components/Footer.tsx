@@ -67,11 +67,12 @@ export function Footer() {
                 ))}
               </ul>
             </nav>
-            <div className="col-span-6 lg:col-span-3">
-              <h2 className={label}>Social</h2>
-              {/* TODO: set footer.instagram in content/site.ts */}
-              <a href={footer.instagram} className="block w-fit py-1 hover:underline">Instagram</a>
-            </div>
+            {footer.instagram && (
+              <div className="col-span-6 lg:col-span-3">
+                <h2 className={label}>Social</h2>
+                <a href={footer.instagram} className="block w-fit py-1 hover:underline">Instagram</a>
+              </div>
+            )}
             <div className="col-span-12 sm:col-span-6 lg:col-span-3">
               <h2 className={label}>Studio</h2>
               <p className="max-w-[26ch]">{site.statement.text}</p>
