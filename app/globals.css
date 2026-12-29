@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mustard: #f3b725;
+  --color-offwhite: #f6f7f2;
+  --color-charcoal: #161616;
+  --color-sky: #a1c8ff;
+  --color-maroon: #492c30;
+  /* Tints of the brand neutrals: hairlines, hover fills, quiet text. */
+  --color-line: #d5d6d0;
+  --color-line-dark: #333332;
+  --color-shade: #eaebe4;
+  --color-quiet: #65665f;
+  --color-quiet-dark: #8f908a;
+
+  --font-heading: var(--font-mincho), "Times New Roman", serif;
+  --font-sub: var(--font-liter), Arial, sans-serif;
+  --font-body: var(--font-mada), Arial, sans-serif;
+
+  --text-display: clamp(2.625rem, 5.6vw, 7.5rem);
+  --text-title: clamp(2.375rem, 4.4vw, 6rem);
+  --text-item: clamp(1.75rem, 3.4vw, 4.25rem);
+  --text-sub: clamp(1.25rem, 1.65vw, 2rem);
+
+  --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-wipe: cubic-bezier(0.65, 0, 0.12, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-offwhite);
+    font-synthesis: none;
+  }
+  body {
+    background: var(--color-offwhite);
+    color: var(--color-charcoal);
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    line-height: 1.4;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1, h2 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  h3 {
+    font-family: var(--font-sub);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  button, summary, label, select { cursor: pointer; }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  ::selection {
+    background: var(--color-mustard);
+    color: var(--color-charcoal);
+  }
+}
+
+@utility sub {
+  font-family: var(--font-sub);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* 12 columns, 20px margins and 8px gaps, measured from the reference. */
+@utility wall-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 8px;
+  padding-inline: 20px;
+}
+
+/* 1px vertical grid line on the 5/7 column split. */
+@utility split-line {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: calc(20px + (100% - 40px + 8px) * 5 / 12 - 16px);
+    width: 1px;
+    background: var(--color-line);
+    display: none;
+  }
+  @media (width >= 64rem) {
+    &::before { display: block; }
+  }
+}
+
+/* Lenis smooth scrolling */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+
+/* Page change: the new page drops in from the top over the darkened old one. */
+::view-transition { background: var(--color-charcoal); }
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation-duration: 1s;
+  animation-timing-function: var(--ease-wipe);
+  animation-fill-mode: both;
+}
+::view-transition-old(root) { animation-name: page-out; }
+::view-transition-new(root) { animation-name: page-in; z-index: 1; }
+@keyframes page-out { to { transform: translateY(12%); filter: brightness(0.15); } }
+@keyframes page-in { from { transform: translateY(-100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after,
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes slide-progress { from { transform: scaleX(0); } }
